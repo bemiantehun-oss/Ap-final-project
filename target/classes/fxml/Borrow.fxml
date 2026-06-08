@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/22.0.1" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.BorrowController" styleClass="border-pane">
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            <Label text="Borrow Tools" styleClass="title-label" />
+            <Button text="Dashboard" onAction="#handleBackToDashboard" styleClass="secondary-button" minWidth="110" />
+        </HBox>
+    </top>
+    <left>
+        <VBox spacing="12" styleClass="form-panel">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            <Label text="Borrow transaction" styleClass="section-heading" />
+            <GridPane hgap="10" vgap="10">
+                <Label text="Teacher ID:" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+                <ComboBox fx:id="teacherIdComboBox" promptText="Select teacher" prefWidth="220" styleClass="combo-box" GridPane.rowIndex="0" GridPane.columnIndex="1" />
+                <Label text="Tool ID:" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+                <ComboBox fx:id="toolIdComboBox" promptText="Select tool" prefWidth="220" styleClass="combo-box" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+                <Label text="Quantity:" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+                <TextField fx:id="quantityField" promptText="Quantity to borrow" styleClass="text-field" GridPane.rowIndex="2" GridPane.columnIndex="1" />
+            </GridPane>
+            <HBox spacing="10">
+                <Button text="Borrow" onAction="#handleBorrowAction" styleClass="primary-button" />
+                <Button text="Clear" onAction="#handleClearForm" styleClass="secondary-button" />
+            </HBox>
+            <Label fx:id="borrowMessageLabel" text="" styleClass="status-label" />
+        </VBox>
+    </left>
+    <center>
+        <VBox spacing="12">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            <Label text="Borrow Transaction Records" />
+            <TableView fx:id="transactionTable" prefHeight="400">
+                <placeholder>
+                    <Label text="No transactions found" />
+                </placeholder>
+                <columns>
+                    <TableColumn fx:id="transactionIdColumn" text="Transaction ID" minWidth="130" prefWidth="150" />
+                    <TableColumn fx:id="borrowTeacherIdColumn" text="Teacher ID" minWidth="100" prefWidth="120" />
+                    <TableColumn fx:id="borrowToolIdColumn" text="Tool ID" minWidth="90" prefWidth="110" />
+                    <TableColumn fx:id="borrowQuantityColumn" text="Quantity" minWidth="100" prefWidth="110" />
+                    <TableColumn fx:id="borrowDateColumn" text="Borrow Date" minWidth="120" prefWidth="140" />
+                    <TableColumn fx:id="borrowStatusColumn" text="Status" minWidth="100" prefWidth="120" />
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+</BorderPane>

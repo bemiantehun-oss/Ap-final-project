@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/22.0.1" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.SplashController" styleClass="border-pane">
+    <center>
+        <VBox spacing="20" alignment="CENTER" styleClass="form-panel" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets top="40" right="40" bottom="40" left="40"/>
+            </padding>
+            <Label fx:id="titleLabel" text="Teaching Tools Management System" styleClass="title-label" />
+            <Label fx:id="subtitleLabel" text="Preparing your environment..." styleClass="section-heading" />
+            <ProgressIndicator fx:id="progressIndicator" />
+        </VBox>
+    </center>
+</BorderPane>

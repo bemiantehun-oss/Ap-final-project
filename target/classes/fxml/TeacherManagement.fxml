@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/22.0.1" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.TeacherManagementController" styleClass="border-pane">
+    <top>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            <Label text="Teacher Management" styleClass="title-label" />
+            <Button text="Dashboard" onAction="#handleBackToDashboard" styleClass="secondary-button" minWidth="110" />
+        </HBox>
+    </top>
+    <left>
+        <VBox spacing="12" styleClass="form-panel">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            <GridPane hgap="10" vgap="10">
+                <Label text="Teacher ID:" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+                <TextField fx:id="teacherIdField" promptText="T-001" styleClass="text-field" GridPane.rowIndex="0" GridPane.columnIndex="1" />
+                <Label text="Full Name:" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+                <TextField fx:id="fullNameField" promptText="John Doe" styleClass="text-field" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+                <Label text="Department:" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+                <TextField fx:id="departmentField" promptText="Mathematics" styleClass="text-field" GridPane.rowIndex="2" GridPane.columnIndex="1" />
+                <Label text="Phone:" GridPane.rowIndex="3" GridPane.columnIndex="0" />
+                <TextField fx:id="phoneField" promptText="+251912345678" styleClass="text-field" GridPane.rowIndex="3" GridPane.columnIndex="1" />
+            </GridPane>
+            <HBox spacing="10">
+                <Button text="Add" onAction="#handleAddTeacher" styleClass="primary-button" />
+                <Button text="Update" onAction="#handleUpdateTeacher" styleClass="secondary-button" />
+                <Button text="Delete" onAction="#handleDeleteTeacher" styleClass="danger-button" />
+                <Button text="Clear" onAction="#handleClearForm" styleClass="secondary-button" />
+            </HBox>
+            <Label fx:id="teacherMessageLabel" text="" styleClass="status-label" />
+        </VBox>
+    </left>
+    <center>
+        <VBox spacing="12">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            <HBox spacing="10">
+                <TextField fx:id="searchField" promptText="Search teacher by ID or name" styleClass="text-field" HBox.hgrow="ALWAYS" />
+                <Button fx:id="searchButton" text="Search" onAction="#handleSearchTeacher" styleClass="secondary-button" minWidth="90" />
+                <Button fx:id="refreshButton" text="Refresh" onAction="#loadTeachers" styleClass="secondary-button" minWidth="90" />
+            </HBox>
+            <TableView fx:id="teacherTable" prefHeight="400">
+                <placeholder>
+                    <Label text="No teachers found" />
+                </placeholder>
+                <columns>
+                    <TableColumn fx:id="teacherIdColumn" text="Teacher ID" minWidth="100" prefWidth="120" />
+                    <TableColumn fx:id="fullNameColumn" text="Full Name" minWidth="130" prefWidth="180" />
+                    <TableColumn fx:id="departmentColumn" text="Department" minWidth="130" prefWidth="170" />
+                    <TableColumn fx:id="phoneColumn" text="Phone" minWidth="110" prefWidth="140" />
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+</BorderPane>

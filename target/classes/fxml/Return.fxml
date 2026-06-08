@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/22.0.1" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.ReturnController" styleClass="border-pane">
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            <Label text="Return Tools" styleClass="title-label" />
+            <Button text="Dashboard" onAction="#handleBackToDashboard" styleClass="secondary-button" minWidth="110" />
+        </HBox>
+    </top>
+    <center>
+        <VBox spacing="12" styleClass="form-panel">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            <Label text="Active Borrowed Transactions" styleClass="section-heading" />
+            <TableView fx:id="borrowedTransactionTable" prefHeight="420">
+                <placeholder>
+                    <Label text="No borrowed transactions found" />
+                </placeholder>
+                <columns>
+                    <TableColumn fx:id="transactionIdColumn" text="Transaction ID" minWidth="130" prefWidth="150" />
+                    <TableColumn fx:id="teacherIdColumn" text="Teacher ID" minWidth="100" prefWidth="120" />
+                    <TableColumn fx:id="toolIdColumn" text="Tool ID" minWidth="90" prefWidth="110" />
+                    <TableColumn fx:id="quantityColumn" text="Quantity" minWidth="100" prefWidth="110" />
+                    <TableColumn fx:id="borrowDateColumn" text="Borrow Date" minWidth="120" prefWidth="140" />
+                </columns>
+            </TableView>
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Label text="Return Quantity:" />
+                <ComboBox fx:id="returnQuantityComboBox" promptText="Quantity" prefWidth="120" styleClass="combo-box" />
+                <Button text="Return Selected" onAction="#handleReturnAction" styleClass="primary-button" />
+            </HBox>
+            <Label fx:id="returnMessageLabel" text="" styleClass="status-label" />
+        </VBox>
+    </center>
+</BorderPane>

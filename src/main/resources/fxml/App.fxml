@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.StackPane?>
+
+<BorderPane xmlns="http://javafx.com/javafx/22.0.1" xmlns:fx="http://javafx.com/fxml/1" styleClass="border-pane">
+    <center>
+        <StackPane alignment="CENTER" styleClass="form-panel">
+            <children>
+                <Label text="Teaching Tools Management System" styleClass="title-label" />
+            </children>
+        </StackPane>
+    </center>
+</BorderPane>

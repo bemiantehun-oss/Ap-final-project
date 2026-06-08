@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/22.0.1" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.SearchController" styleClass="border-pane">
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            <Label text="Search Records" styleClass="title-label" />
+            <Button text="Dashboard" onAction="#handleBackToDashboard" styleClass="secondary-button" minWidth="110" />
+        </HBox>
+    </top>
+    <center>
+        <TabPane>
+            <tabs>
+                <Tab text="Teacher Search">
+                    <VBox spacing="10" styleClass="form-panel">
+                        <padding>
+                            <Insets top="20" right="20" bottom="20" left="20"/>
+                        </padding>
+                        <Label text="Teacher Search" styleClass="section-heading" />
+                        <HBox spacing="10">
+                            <TextField fx:id="teacherSearchField" promptText="Search teacher by ID or name" styleClass="text-field" HBox.hgrow="ALWAYS" />
+                            <Button text="Search" onAction="#handleTeacherSearch" styleClass="secondary-button" minWidth="90" />
+                            <Button text="Reset" onAction="#handleTeacherReset" styleClass="secondary-button" minWidth="90" />
+                        </HBox>
+                        <TableView fx:id="teacherSearchTable" prefHeight="420">
+                            <placeholder>
+                                <Label text="No teachers found" />
+                            </placeholder>
+                            <columns>
+                                <TableColumn fx:id="teacherIdColumn" text="Teacher ID" minWidth="100" prefWidth="120" />
+                                <TableColumn fx:id="fullNameColumn" text="Full Name" minWidth="130" prefWidth="180" />
+                                <TableColumn fx:id="departmentColumn" text="Department" minWidth="130" prefWidth="170" />
+                                <TableColumn fx:id="phoneColumn" text="Phone" minWidth="110" prefWidth="140" />
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </Tab>
+                <Tab text="Tool Search">
+                    <VBox spacing="10" styleClass="form-panel">
+                        <padding>
+                            <Insets top="20" right="20" bottom="20" left="20"/>
+                        </padding>
+                        <Label text="Tool Search" styleClass="section-heading" />
+                        <HBox spacing="10">
+                            <TextField fx:id="toolSearchField" promptText="Search tool by name or category" styleClass="text-field" HBox.hgrow="ALWAYS" />
+                            <Button text="Search" onAction="#handleToolSearch" styleClass="secondary-button" minWidth="90" />
+                            <Button text="Reset" onAction="#handleToolReset" styleClass="secondary-button" minWidth="90" />
+                        </HBox>
+                        <TableView fx:id="toolSearchTable" prefHeight="420">
+                            <placeholder>
+                                <Label text="No tools found" />
+                            </placeholder>
+                            <columns>
+                                <TableColumn fx:id="searchToolIdColumn" text="Tool ID" minWidth="90" prefWidth="110" />
+                                <TableColumn fx:id="searchToolNameColumn" text="Tool Name" minWidth="130" prefWidth="180" />
+                                <TableColumn fx:id="searchCategoryColumn" text="Category" minWidth="120" prefWidth="160" />
+                                <TableColumn fx:id="searchQuantityColumn" text="Quantity" minWidth="100" prefWidth="110" />
+                                <TableColumn fx:id="searchStatusColumn" text="Status" minWidth="110" prefWidth="130" />
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </Tab>
+                <Tab text="Transaction Search">
+                    <VBox spacing="10" styleClass="form-panel">
+                        <padding>
+                            <Insets top="20" right="20" bottom="20" left="20"/>
+                        </padding>
+                        <Label text="Transaction Search" styleClass="section-heading" />
+                        <HBox spacing="10">
+                            <TextField fx:id="transactionSearchField" promptText="Search transaction by ID / teacher / tool" styleClass="text-field" HBox.hgrow="ALWAYS" />
+                            <ComboBox fx:id="transactionStatusFilter" promptText="Status" styleClass="combo-box" prefWidth="130" />
+                            <DatePicker fx:id="fromDatePicker" promptText="From" styleClass="date-picker" prefWidth="130" />
+                            <DatePicker fx:id="toDatePicker" promptText="To" styleClass="date-picker" prefWidth="130" />
+                            <Button text="Search" onAction="#handleTransactionSearch" styleClass="secondary-button" minWidth="90" />
+                            <Button text="Reset" onAction="#handleTransactionReset" styleClass="secondary-button" minWidth="90" />
+                        </HBox>
+                        <TableView fx:id="transactionSearchTable" prefHeight="420">
+                            <placeholder>
+                                <Label text="No transactions found" />
+                            </placeholder>
+                            <columns>
+                                <TableColumn fx:id="transIdColumn" text="Transaction ID" minWidth="130" prefWidth="150" />
+                                <TableColumn fx:id="transTeacherIdColumn" text="Teacher ID" minWidth="100" prefWidth="120" />
+                                <TableColumn fx:id="transToolIdColumn" text="Tool ID" minWidth="90" prefWidth="110" />
+                                <TableColumn fx:id="transQuantityColumn" text="Quantity" minWidth="100" prefWidth="110" />
+                                <TableColumn fx:id="transStatusColumn" text="Status" minWidth="100" prefWidth="120" />
+                                <TableColumn fx:id="transReturnDateColumn" text="Return Date" minWidth="120" prefWidth="140" />
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+</BorderPane>

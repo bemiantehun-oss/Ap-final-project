@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/22.0.1" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.ToolManagementController" styleClass="border-pane">
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            <Label text="Tool Management" styleClass="title-label" />
+            <Button text="Dashboard" onAction="#handleBackToDashboard" styleClass="secondary-button" minWidth="110" />
+        </HBox>
+    </top>
+    <left>
+        <VBox spacing="12" styleClass="form-panel">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            <GridPane hgap="10" vgap="10">
+                <Label text="Tool ID:" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+                <TextField fx:id="toolIdField" promptText="TL-001" styleClass="text-field" GridPane.rowIndex="0" GridPane.columnIndex="1" />
+                <Label text="Tool Name:" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+                <TextField fx:id="toolNameField" promptText="Projector" styleClass="text-field" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+                <Label text="Category:" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+                <TextField fx:id="categoryField" promptText="Electronics" styleClass="text-field" GridPane.rowIndex="2" GridPane.columnIndex="1" />
+                <Label text="Quantity:" GridPane.rowIndex="3" GridPane.columnIndex="0" />
+                <TextField fx:id="quantityField" promptText="10" styleClass="text-field" GridPane.rowIndex="3" GridPane.columnIndex="1" />
+            </GridPane>
+            <HBox spacing="10">
+                <Button text="Add" onAction="#handleAddTool" styleClass="primary-button" />
+                <Button text="Update" onAction="#handleUpdateTool" styleClass="secondary-button" />
+                <Button text="Delete" onAction="#handleDeleteTool" styleClass="danger-button" />
+                <Button text="Clear" onAction="#handleClearForm" styleClass="secondary-button" />
+            </HBox>
+            <Label fx:id="toolMessageLabel" text="" styleClass="status-label" />
+        </VBox>
+    </left>
+    <center>
+        <VBox spacing="12">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            <HBox spacing="10">
+                <TextField fx:id="searchField" promptText="Search tool by name or category" styleClass="text-field" HBox.hgrow="ALWAYS" />
+                <Button text="Search" onAction="#handleSearchTool" styleClass="secondary-button" minWidth="90" />
+                <Button text="Refresh" onAction="#loadTools" styleClass="secondary-button" minWidth="90" />
+            </HBox>
+            <TableView fx:id="toolTable" prefHeight="400">
+                <placeholder>
+                    <Label text="No tools found" />
+                </placeholder>
+                <columns>
+                    <TableColumn fx:id="toolIdColumn" text="Tool ID" minWidth="90" prefWidth="110" />
+                    <TableColumn fx:id="toolNameColumn" text="Tool Name" minWidth="130" prefWidth="180" />
+                    <TableColumn fx:id="categoryColumn" text="Category" minWidth="120" prefWidth="160" />
+                    <TableColumn fx:id="quantityColumn" text="Quantity" minWidth="100" prefWidth="110" />
+                    <TableColumn fx:id="statusColumn" text="Status" minWidth="110" prefWidth="130" />
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+</BorderPane>
